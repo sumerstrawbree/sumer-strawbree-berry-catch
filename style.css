@@ -1,7 +1,18 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff5f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
 canvas {
   display: block;
-  width: min(100vw, 400px);
-  height: auto;
+  box-sizing: border-box;
+  width: min(100vw, 400px) !important;
+  height: auto !important;
   border: 2px solid #f3b5ca;
   border-radius: 12px;
   touch-action: none;
