@@ -666,13 +666,13 @@ function drawInstructionsScreen() {
   textAlign(LEFT, CENTER);
   textSize(14);
   fill("#35a85b");
-  text("🍓  Fresh strawberry: +1 point", 55, 178);
+  text("Fresh strawberry: +1 point", 55, 178);
 
   fill("#d94b59");
-  text("🍂  Rotten strawberry: Lose 1 life", 55, 211);
+  text("Rotten strawberry: Lose 1 life", 55, 211);
 
   fill("#b477d1");
-  text("📚  Book cover: +10 bonus points!", 55, 244);
+  text("Book cover: +10 bonus points!", 55, 244);
 
   fill("#754b5c");
   textFont("Quicksand");
@@ -1274,11 +1274,11 @@ function resetFreshStrawberry() {
     previousX
   );
 
-  fallingObject.y = -random(60, 260);
+  fallingObject.y = -random(60, 450);
 
   fallingObject.speed = random(
-    strawberrySpeed * 0.80,
-    strawberrySpeed * 1.25
+    strawberrySpeed * 0.60,
+    strawberrySpeed * 1.35
   );
 }
 
@@ -1293,11 +1293,11 @@ function resetRottenStrawberry() {
     previousX
   );
 
-  rottenStrawberry.y = -random(180, 500);
+  rottenStrawberry.y = -random(120, 800);
 
   rottenStrawberry.speed = random(
-    rottenSpeed * 0.80,
-    rottenSpeed * 1.25
+    rottenSpeed * 0.60,
+    rottenSpeed * 1.35
   );
 }
 
