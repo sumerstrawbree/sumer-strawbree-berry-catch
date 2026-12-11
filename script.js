@@ -15,6 +15,10 @@ let maximumBookDrops = 2;
 
 // Randomized book cover selection and drop schedule
 let randomizedBookCoverIndexes = [];
+
+// Remembers the two covers used last round so the next round gets a different pair
+let previousRoundBookIndexes = [];
+
 let bookDropSchedule = [];
 let gameStartTime = 0;
 
@@ -783,7 +787,25 @@ function drawPreparationScreen() {
 
     // Randomize the two book covers for this round.
     // The two selected covers will be different.
-    randomizedBookCoverIndexes = shuffle([0, 1, 2, 3]);
+    // Covers used in the previous round are skipped, so every
+    // round gets a different pair than the round before it.
+    let availableBookIndexes = [];
+
+    for (let i = 0; i < bookCoverFiles.length; i++) {
+      if (!previousRoundBookIndexes.includes(i)) {
+        availableBookIndexes.push(i);
+      }
+    }
+
+    // Safety net: if fewer than two covers are available, use all of them.
+    if (availableBookIndexes.length < 2) {
+      availableBookIndexes = [0, 1, 2, 3];
+    }
+
+    randomizedBookCoverIndexes = shuffle(availableBookIndexes).slice(0, 2);
+
+    // Remember this round's pair for the next round.
+    previousRoundBookIndexes = randomizedBookCoverIndexes.slice();
 
     booksDroppedThisRound = 0;
     bookBonus = null;
