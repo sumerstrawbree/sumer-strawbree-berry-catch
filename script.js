@@ -1,4 +1,3 @@
-
 /* VARIABLES */
 let backgroundImg;
 let dayBackgroundImg;
@@ -106,6 +105,11 @@ let backgroundTransitioning = false;
 let gameCanvas;
 let movingLeft = false;
 let movingRight = false;
+
+// MOBILE TOUCH CONTROLS
+// Holds the finger's x position while the player is dragging.
+// null means no finger is currently steering the character.
+let touchTargetX = null;
 
 // PREVENT DOUBLE INPUT FROM MOUSE
 let lastPointerActionTime = 0;
@@ -1103,6 +1107,7 @@ function pauseGame() {
 
   movingLeft = false;
   movingRight = false;
+  touchTargetX = null;
 
   pauseStartTime = millis();
   gameState = "paused";
@@ -1133,6 +1138,7 @@ function resumeGame() {
 
   movingLeft = false;
   movingRight = false;
+  touchTargetX = null;
 
   gameState = "playing";
 
@@ -1154,6 +1160,11 @@ function moveCatcher() {
 
   if (movingRight) {
     catcher.x += catcher.speed;
+  }
+
+  // Mobile: the character follows the player's finger.
+  if (touchTargetX !== null) {
+    catcher.x = touchTargetX;
   }
 
   catcher.x = constrain(
@@ -1558,6 +1569,51 @@ function mousePressed() {
 }
 
 
+/* MOBILE TOUCH INPUT */
+function touchStarted() {
+  if (touches.length === 0) {
+    return;
+  }
+
+  let touchX = touches[0].x;
+  let touchY = touches[0].y;
+
+  // Ignore touches outside the canvas so the page can still scroll normally.
+  if (touchX < 0 || touchX > width || touchY < 0 || touchY > height) {
+    return;
+  }
+
+  // Buttons and menus use the same shared function as the mouse.
+  handlePointerPress(touchX, touchY);
+
+  // Start steering only if the game is actually running.
+  if (gameState === "playing" || gameState === "preparation") {
+    touchTargetX = touchX;
+  }
+
+  // Returning false stops the browser from also sending a fake mouse click.
+  return false;
+}
+
+
+function touchMoved() {
+  // touchTargetX is only set when a drag began on the canvas during gameplay.
+  if (touchTargetX === null || touches.length === 0) {
+    return;
+  }
+
+  touchTargetX = touches[0].x;
+  return false;
+}
+
+
+function touchEnded() {
+  if (touches.length === 0) {
+    touchTargetX = null;
+  }
+}
+
+
 /* START GAME */
 function startGame() {
   score = 0;
@@ -1588,6 +1644,7 @@ function startGame() {
 
   movingLeft = false;
   movingRight = false;
+  touchTargetX = null;
 
   applyDifficulty();
 
